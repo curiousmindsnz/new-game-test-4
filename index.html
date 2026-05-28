@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Hover FX Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <p class="eyebrow">Three.js Playground</p>
+      <h1>Image Hover FX Lab</h1>
+      <p class="sub">Drop in any image URL, then move your mouse over the artwork for a reactive distortion glow effect.</p>
+    </header>
+
+    <section class="controls" aria-label="Image controls">
+      <label class="field" for="imageUrl">Image URL</label>
+      <input
+        id="imageUrl"
+        type="url"
+        spellcheck="false"
+        value="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1600&q=80"
+        placeholder="https://example.com/photo.jpg"
+      />
+      <div class="action-row">
+        <button id="loadBtn" type="button">Load Image</button>
+        <button id="clearPinsBtn" type="button" class="ghost">Clear Pins</button>
+      </div>
+
+      <div class="fx-grid" aria-label="Effect controls">
+        <label for="effectMode">Effect</label>
+        <select id="effectMode">
+          <option value="ripple">Ripple Glow</option>
+          <option value="rgb">Chromatic Split</option>
+          <option value="wave">Heat Wave</option>
+          <option value="pixel">Pixel Melt</option>
+          <option value="vortex">Vortex Pull</option>
+          <option value="scan">Neon Scanline</option>
+          <option value="kaleido">Kaleido Mirror</option>
+          <option value="glitch">Glitch Distortion</option>
+          <option value="fire">Fire</option>
+          <option value="ice">Ice</option>
+        </select>
+
+        <label for="intensity">Intensity</label>
+        <input id="intensity" type="range" min="0.2" max="2.2" step="0.05" value="1" />
+
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="0.2" max="2.4" step="0.05" value="1" />
+      </div>
+
+      <p id="pinCount" class="pin-count">Pins: 0 (click image to stamp selected effect)</p>
+      <p id="status" class="status">Ready.</p>
+    </section>
+
+    <section class="stage-wrap" aria-label="3D image preview">
+      <div id="stage" class="stage"></div>
+    </section>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
